@@ -18,22 +18,32 @@
       { input: form.elements['name'], errorId: 'contact-name-error' },
       { input: form.elements['email'], errorId: 'contact-email-error' },
       { input: form.elements['message'], errorId: 'contact-message-error' },
-    ];
+    ].filter(({ input }) => input);
 
-    fields.forEach(({ input }) => {
-      if (!input) {
-        return;
+    const isFieldValid = (input) =>
+      input.value.trim() !== '' && input.checkValidity();
+
+    const showError = (input, errorId, show) => {
+      input.setAttribute('aria-invalid', String(show));
+
+      const error = document.getElementById(errorId);
+
+      if (error) {
+        error.hidden = !show;
       }
+    };
+
+    fields.forEach(({ input, errorId }) => {
+      input.addEventListener('blur', () => {
+        showError(input, errorId, !isFieldValid(input));
+      });
 
       input.addEventListener('input', () => {
-        if (input.checkValidity()) {
-          input.setAttribute('aria-invalid', 'false');
-          const error = document.getElementById(
-            input.getAttribute('aria-describedby'),
-          );
-          if (error) {
-            error.hidden = true;
-          }
+        if (
+          input.getAttribute('aria-invalid') === 'true' &&
+          isFieldValid(input)
+        ) {
+          showError(input, errorId, false);
         }
       });
     });
@@ -41,40 +51,37 @@
     form.addEventListener('submit', (event) => {
       event.preventDefault();
 
-      let isValid = true;
       let firstInvalid = null;
 
       fields.forEach(({ input, errorId }) => {
-        if (!input) {
-          return;
-        }
+        const valid = isFieldValid(input);
 
-        const error = document.getElementById(errorId);
-        const value = input.value.trim();
+        showError(input, errorId, !valid);
 
-        if (!value || !input.checkValidity()) {
-          isValid = false;
-          input.setAttribute('aria-invalid', 'true');
-          if (error) {
-            error.hidden = false;
-          }
-          if (!firstInvalid) {
-            firstInvalid = input;
-          }
+        if (!valid && !firstInvalid) {
+          firstInvalid = input;
         }
       });
 
-      if (!isValid) {
-        if (firstInvalid) {
-          firstInvalid.focus();
-        }
+      if (firstInvalid) {
+        firstInvalid.focus();
         return;
       }
 
       form.reset();
-      form.querySelectorAll('[aria-invalid]').forEach((el) => {
-        el.removeAttribute('aria-invalid');
+      fields.forEach(({ input }) => {
+        input.removeAttribute('aria-invalid');
+
+        const error = document.getElementById(
+          input.getAttribute('aria-describedby'),
+        );
+
+        if (error) {
+          error.hidden = true;
+        }
       });
+
+      form.querySelector('.contact-us__form--success')?.remove();
 
       const success = document.createElement('p');
       success.className = 'contact-us__form--success';
