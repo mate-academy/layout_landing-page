@@ -129,6 +129,10 @@
 
   &--contact-us {
     margin: 0;
+
+    @include on-desktop {
+      grid-column: span 4;
+    }
   }
 
   @include on-tablet {
@@ -154,13 +158,6 @@
       grid-column: span 4;
     }
 
-    &-icon {
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-    }
-
     &-price {
       font-weight: 700;
       line-height: 32px;
@@ -177,14 +174,9 @@
 
 .link {
   display: flex;
+  position: relative;
   text-decoration: none;
   color: #1b2129;
-
-  @include on-tablet {
-    &--about-us {
-      width: 50%;
-    }
-  }
 }
 
 .paragraph {
@@ -197,6 +189,7 @@
 }
 
 .contacts {
+  grid-column: 8 / -1;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -221,46 +214,29 @@
 }
 
 .contact-us {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 48px;
+  @include page-grid;
+
+  row-gap: 48px;
   padding-top: 64px;
 
   &__container {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
+    @include page-grid;
   }
+}
+
+.contact-form {
+  grid-column: span 2;
+  column-gap: 48px;
 
   @include on-desktop {
-    &-container {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-  }
-
-  &__contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
+    grid-column: span 6;
   }
 
   @include on-tablet {
-    &__contact-form {
-      gap: 56px;
-      flex-grow: 1;
-    }
+    column-gap: 56px;
   }
 
-  &__contact-form-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 16px;
-  }
-
-  &__contact-form-field {
+  &__field {
     box-sizing: border-box;
     display: flex;
     width: 100%;
@@ -272,20 +248,30 @@
     outline-color: #f98921;
   }
 
-  &__contact-form-field--message {
+  &__container {
+    column-gap: 16px;
+  }
+
+  &__field--message {
     height: 148px;
     margin-bottom: 32px;
   }
 
-  &__contact-form-field::placeholder {
+  &__field::placeholder {
     font-weight: 400;
     color: #7e7e83;
     font-size: 14px;
     letter-spacing: 0.15px;
   }
 
-  &__contact-form-field:hover::placeholder {
+  &__field:hover::placeholder {
     color: #1b2129;
+  }
+
+  &__button {
+    @include on-desktop {
+      width: 100%;
+    }
   }
 }
 
