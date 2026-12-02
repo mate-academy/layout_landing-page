@@ -1,0 +1,74 @@
+@use '../utils/mixins' as *;
+
+.details {
+  @include container;
+  @include section-spacing;
+
+  text-align: center;
+
+  &__title {
+    @include section-title;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    margin-bottom: 48px;
+
+    text-align: left;
+
+    @include on-desktop {
+      gap: 56px;
+      margin-bottom: 64px;
+    }
+  }
+
+  // Two photos side by side: wide (672px) + narrow (324px), like in Figma
+  &__photos {
+    display: grid;
+    grid-template-columns: 672fr 324fr;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    @include on-tablet {
+      gap: 24px;
+    }
+
+    &--reversed {
+      grid-template-columns: 324fr 672fr;
+    }
+  }
+
+  &__link {
+    overflow: hidden;
+    display: block;
+  }
+
+  &__image {
+    &--wide {
+      @include image-cover(672, 320);
+    }
+
+    &--narrow {
+      @include image-cover(324, 320);
+    }
+  }
+
+  &__name {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__description {
+    max-width: 660px;
+    font-size: 12px;
+  }
+
+  &__button {
+    width: 100%;
+    max-width: 324px;
+  }
+}

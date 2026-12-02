@@ -1,0 +1,64 @@
+@use 'variables' as *;
+
+// Media queries (mobile first)
+@mixin on-tablet {
+  @media (min-width: $tablet-min-width) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: $desktop-min-width) {
+    @content;
+  }
+}
+
+// Centers content and limits width to the Figma grid (1020px)
+@mixin container {
+  max-width: $container-width + 2 * $container-padding;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+}
+
+// Vertical spacing between sections
+@mixin section-spacing {
+  padding-block: 56px;
+
+  @include on-desktop {
+    padding-block: 80px;
+  }
+}
+
+// Centered section title (Compare Bikes, The Details, Contact us)
+@mixin section-title {
+  margin-bottom: 32px;
+  font-size: 32px;
+  font-weight: 500;
+  text-align: center;
+
+  @include on-tablet {
+    margin-bottom: 48px;
+    font-size: 48px;
+  }
+}
+
+// Image that keeps the Figma aspect ratio, with hover zoom
+@mixin image-cover($w: 1, $h: 1) {
+  aspect-ratio: #{$w} / #{$h};
+  width: 100%;
+  object-fit: cover;
+  transition: transform $transition-duration;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// Text link that changes color on hover
+@mixin hover-color($color: $color-gray) {
+  transition: color $transition-duration;
+
+  &:hover {
+    color: $color;
+  }
+}

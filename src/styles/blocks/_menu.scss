@@ -1,0 +1,85 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.menu {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  transform: translateX(100%);
+
+  overflow: auto; // to scroll the menu if needed
+
+  color: $color-dark;
+
+  background-color: $color-menu;
+
+  transition: transform $transition-duration;
+
+  &:target {
+    transform: translateX(0);
+  }
+
+  &__top {
+    position: sticky; // to keep the cross always visible
+    z-index: 1;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 16px $container-padding;
+
+    background-color: $color-menu;
+
+    @include on-desktop {
+      padding: 24px 120px;
+    }
+  }
+
+  // The logo is white in the header, here it must be dark
+  &__logo {
+    filter: invert(1);
+  }
+
+  &__close {
+    @include hover-color;
+  }
+
+  &__nav {
+    padding: 24px $container-padding;
+
+    @include on-desktop {
+      padding-inline: 120px;
+    }
+  }
+
+  &__phone,
+  &__book {
+    display: block;
+    margin-inline: $container-padding;
+    font-size: 12px;
+    font-weight: 500;
+
+    @include hover-color;
+
+    @include on-desktop {
+      margin-inline: 120px;
+    }
+  }
+
+  &__phone {
+    margin-bottom: 16px;
+  }
+
+  &__book {
+    width: max-content;
+    margin-bottom: 40px;
+    border-bottom: 1px solid currentcolor;
+
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
