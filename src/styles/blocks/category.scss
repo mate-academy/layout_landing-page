@@ -1,0 +1,72 @@
+.category {
+  @include pageGrid;
+
+  row-gap: 12px;
+
+  &__image-link {
+    overflow: hidden;
+    display: block;
+
+    height: $category-height-mobile;
+    border-radius: $radius;
+
+    background-color: $color-surface;
+
+    @include onTablet {
+      height: $category-height-tablet;
+    }
+
+    @include onDesktop {
+      height: $category-height-desktop;
+    }
+
+    &--wide {
+      grid-column: span 1;
+
+      @include onTablet {
+        grid-column: span 4;
+      }
+
+      @include onDesktop {
+        grid-column: span 8;
+      }
+    }
+
+    &--narrow {
+      grid-column: span 1;
+
+      @include onTablet {
+        grid-column: span 2;
+      }
+
+      @include onDesktop {
+        grid-column: span 4;
+      }
+    }
+  }
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform $transition;
+  }
+
+  &__image-link:hover &__image {
+    transform: scale($image-zoom);
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+
+    margin: 0;
+
+    font-family: $font-heading;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
