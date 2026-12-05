@@ -1,15 +1,19 @@
 .categories {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
   box-sizing: border-box;
   padding: 0 20px 96px;
+  font-weight: 700;
+
+  @include onTablet {
+    padding: 0 72px 120px;
+  }
+
   &__container {
     display: flex;
     flex-direction: column;
     gap: 40px;
+    align-items: center;
   }
+
   &__title {
     margin-bottom: 48px;
 
@@ -18,19 +22,61 @@
     line-height: 32px;
     text-align: center;
     letter-spacing: -1.5px;
+
+    @include onTablet {
+      font-size: 40px;
+      line-height: 100%;
+    }
+
+    @include onDesktop {
+      font-size: 48px;
+      line-height: 48px;
+    }
   }
 
   &__imgs {
-    display: flex;
-    gap: 20px;
+    display: grid;
+    grid-column-gap: 20px;
+    grid-template-columns: 1fr 1fr;
     margin-bottom: 16px;
+
+    @include onTablet {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    @include onDesktop {
+      grid-template-columns: 2fr 1fr;
+    }
   }
+
+  &__imgs--reverse {
+    @include onTablet {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    @include onDesktop {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+
+  &__img {
+    @include imgSize;
+  }
+  &__name {
+    font-size: 16px;
+
+    @include onTablet {
+      font-size: 24px;
+      line-height: 140%;
+    }
+  }
+
   &__btn {
     width: 280px;
     height: 56px;
     border-radius: 40px;
 
-    font-weight: 700;
+    font-size: 16px;
     line-height: 27px;
     color: #fff;
     text-align: center;
@@ -40,7 +86,16 @@
     transition:
       color,
       background-color 500ms;
+
+    @include onTablet {
+      width: 392px;
+    }
+
+    @include onDesktop {
+      width: 324px;
+    }
   }
+
   &__btn:hover,
   &__btn:focus {
     border: 3px solid $main-text-color;

@@ -2,6 +2,26 @@
   box-sizing: border-box;
   padding: 0 20px 96px;
 
+  @include contentPaddingInline;
+
+  @include onTablet {
+    padding-bottom: 120px;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    align-items: center;
+
+    @include onTablet {
+      flex-direction: row;
+      gap: 24px;
+      align-items: flex-start;
+      justify-content: space-around;
+    }
+  }
+
   &__title {
     margin-bottom: 48px;
 
@@ -10,6 +30,16 @@
     line-height: 32px;
     text-align: center;
     letter-spacing: -1.5px;
+
+    @include onTablet {
+      font-size: 40px;
+      line-height: 100%;
+    }
+
+    @include onDesktop {
+      font-size: 48px;
+      line-height: 48px;
+    }
   }
 
   &__form {
@@ -17,27 +47,46 @@
     flex-direction: column;
     gap: 16px;
     align-items: center;
-
-    margin-bottom: 48px;
   }
+
   &__name {
     width: 280px;
     height: 48px;
     padding: 14px 16px;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 40px;
 
     background-color: #f8f8fa;
+    outline: none;
+
+    @include onTablet {
+      width: 288px;
+    }
+
+    @include onDesktop {
+      width: 411px;
+    }
   }
+
   &__email {
     width: 280px;
     height: 48px;
     padding: 14px 16px;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 40px;
 
     background-color: #f8f8fa;
+    outline: none;
+
+    @include onTablet {
+      width: 288px;
+    }
+
+    @include onDesktop {
+      width: 411px;
+    }
   }
+
   &__message {
     resize: none;
 
@@ -45,11 +94,43 @@
     height: 148px;
     margin-bottom: 16px;
     padding: 14px 16px;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 16px;
 
     background-color: #f8f8fa;
+    outline: none;
+
+    @include onTablet {
+      width: 288px;
+    }
+
+    @include onDesktop {
+      width: 411px;
+    }
   }
+
+  &--border-color {
+    transition:
+      color,
+      border-color,
+      background-color 500ms;
+  }
+
+  &--border-color:focus,
+  &--border-color:active::placeholder {
+    color: #292929;
+  }
+
+  &--border-color:hover::placeholder {
+    color: #292929;
+  }
+
+  &--border-color:active,
+  &--border-color:focus {
+    border-color: #292929;
+    background: #f8f8fa;
+  }
+
   &__btn {
     width: 280px;
     height: 56px;
@@ -65,11 +146,21 @@
     transition:
       color,
       background-color 500ms;
+
+    @include onTablet {
+      width: 288px;
+    }
+
+    @include onDesktop {
+      width: 411px;
+    }
   }
+
   &__btn:hover {
     color: $main-text-color;
     background-color: transparent;
   }
+
   &__bottom {
     display: flex;
     flex-direction: column;
@@ -79,10 +170,12 @@
     width: 280px;
     height: 244px;
   }
+
   &__list {
     margin: 0;
     padding: 0;
   }
+
   &__list-title {
     margin-bottom: 8px;
 
@@ -109,6 +202,8 @@
     color: #9fadc2;
   }
   &__address-link {
+    font-size: 16px;
+    line-height: 140%;
     color: $main-text-color;
     text-decoration: none;
     list-style: none;
