@@ -7,6 +7,12 @@ describe('Page', () => {
 
     cy.contains('h1', 'Take the Streets').should('be.visible');
     cy.get('.icon--phone').should('have.attr', 'href', 'tel:+12345555555');
+    cy.get('.top-bar__phone-number').should('not.be.visible');
+    cy.get('.icon--phone').focus();
+
+    cy.contains('.top-bar__phone-number', '+1 234 555 5555').should(
+      'be.visible',
+    );
     cy.get('#menu').should('have.css', 'visibility', 'hidden');
 
     cy.get('html').should(($page) => {
@@ -47,5 +53,26 @@ describe('Page', () => {
     cy.focused().type('{esc}');
     cy.get('#menu').should('have.css', 'visibility', 'hidden');
     cy.focused().should('have.class', 'icon--menu');
+  });
+
+  it('clears the contact form without leaving or reloading the page', () => {
+    cy.visit('/#contacts');
+
+    cy.document().then((initialDocument) => {
+      cy.get('.contacts__form').within(() => {
+        cy.get('[name="name"]').type('Alex');
+        cy.get('[name="email"]').type('alex@example.com');
+        cy.get('[name="message"]').type('I would like to book a test ride.');
+        cy.contains('button', 'Send').click();
+
+        cy.get('[name="name"]').should('have.value', '');
+        cy.get('[name="email"]').should('have.value', '');
+        cy.get('[name="message"]').should('have.value', '');
+      });
+
+      cy.document().should('equal', initialDocument);
+      cy.location('hash').should('equal', '#contacts');
+      cy.location('search').should('be.empty');
+    });
   });
 });

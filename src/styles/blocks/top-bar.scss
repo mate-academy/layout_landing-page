@@ -1,4 +1,5 @@
 @use '../utils/mixins';
+@use '../variables';
 
 .top-bar {
   &__inner {
@@ -15,6 +16,41 @@
   &__icons {
     display: flex;
     gap: 24px;
+  }
+
+  &__phone-number {
+    pointer-events: none;
+
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(100% + 12px);
+    transform: translateY(-50%);
+
+    padding: 4px 8px;
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: variables.$main-text-color;
+    white-space: nowrap;
+
+    visibility: hidden;
+    opacity: 0;
+    background-color: variables.$main-text-color-menu;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity variables.$transition-duration;
+    }
+  }
+
+  &__phone {
+    position: relative;
+
+    &:hover .top-bar__phone-number,
+    &:focus-within .top-bar__phone-number {
+      visibility: visible;
+      opacity: 1;
+    }
   }
 
   &__logo-link {

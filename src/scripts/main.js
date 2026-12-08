@@ -3,6 +3,7 @@
 const menu = document.querySelector('#menu');
 const menuToggle = document.querySelector('.icon--menu');
 const menuClose = menu.querySelector('.icon--close');
+const contactForm = document.querySelector('.contacts__form');
 const pageContent = document.querySelectorAll(
   '.page__body > :not(.page__menu)',
 );
@@ -35,4 +36,9 @@ menu.addEventListener('keydown', (event) => {
     event.preventDefault();
     menuClose.click();
   }
+});
+
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  contactForm.reset();
 });

@@ -1,3 +1,5 @@
+@use '../utils/mixins';
+
 .main {
   display: grid;
   gap: 48px;
@@ -93,6 +95,8 @@
 
         object-fit: contain;
         object-position: center bottom;
+
+        @include mixins.hover(transform, scale(1.06));
       }
     }
 
@@ -171,14 +175,21 @@
       }
     }
 
+    &__photo {
+      overflow: hidden;
+      height: 333px;
+    }
+
     &__image {
       display: block;
 
       width: 100%;
-      height: 333px;
+      height: 100%;
 
       object-fit: cover;
       object-position: center;
+
+      @include mixins.hover(transform, scale(1.06));
     }
 
     &__content {
@@ -236,9 +247,8 @@
     &__container {
       box-sizing: border-box;
       width: 100%;
-      max-width: 895px;
+      max-width: 1068px;
       margin: 0 auto;
-      padding: 0;
     }
 
     &__title {
@@ -253,8 +263,8 @@
 
     &__content {
       display: grid;
-      grid-template-columns: 430px 190px;
-      column-gap: 115px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(32px, 8vw, 112px);
       align-items: start;
     }
 
@@ -264,12 +274,11 @@
       flex-direction: column;
       gap: 16px;
 
-      width: calc(100% + 10px);
-      margin: 0 0 0 -115px;
-
       input,
       textarea {
+        box-sizing: border-box;
         width: 100%;
+        min-width: 0;
         border: none;
 
         font-family: inherit;
@@ -277,7 +286,6 @@
         color: #1d1d1d;
 
         background-color: #f7f7f9;
-        outline: none;
 
         &::placeholder {
           color: #85858c;
@@ -297,16 +305,19 @@
         padding: 15px;
         border-radius: 16px;
       }
+
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid currentcolor;
+        outline-offset: -3px;
+      }
     }
 
     &__button {
       cursor: pointer;
 
-      align-self: flex-start;
-
       box-sizing: border-box;
-      width: calc(100% + 30px);
-      max-width: none;
+      width: 100%;
       height: 53px;
       margin-top: 16px;
       border: none;
@@ -347,24 +358,26 @@
     &__link {
       font-size: 16px;
       font-weight: 500;
-      color: #fff;
+      color: inherit;
       text-decoration: none;
+      overflow-wrap: anywhere;
 
-      &:hover {
+      @include mixins.hover(color, #c2c2c2);
+
+      &:hover,
+      &:focus-visible {
         text-decoration: underline;
       }
     }
+  }
 
-    &__address {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.4;
-    }
+  @include mixins.below-desktop {
+    gap: 0;
+    padding-block: 0;
   }
 
   // Tablet
-  @media (max-width: 1024px) {
+  @include mixins.below-desktop {
     .move {
       padding: 96px 32px 72px;
 
@@ -383,7 +396,7 @@
   }
 
   // Mobile
-  @media (max-width: 768px) {
+  @include mixins.below-tablet {
     .move {
       padding: 72px 24px 64px;
 
@@ -405,7 +418,7 @@
   }
 
   // Tablet
-  @media (max-width: 900px) {
+  @include mixins.below-desktop {
     .compare-bikes {
       padding: 72px 24px 90px;
 
@@ -414,21 +427,25 @@
       }
 
       &__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 44px 24px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+
+        max-width: 400px;
         margin-top: 70px;
+        margin-inline: auto;
       }
     }
 
     .bike-card {
       &__image {
-        height: 220px;
+        aspect-ratio: 324 / 256;
+        height: auto;
       }
     }
   }
 
   // Mobile
-  @media (max-width: 600px) {
+  @include mixins.below-tablet {
     .compare-bikes {
       padding: 60px 20px 70px;
 
@@ -437,20 +454,11 @@
       }
 
       &__grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
-
-        max-width: 400px;
         margin-top: 55px;
-        margin-inline: auto;
       }
     }
 
     .bike-card {
-      &__image {
-        height: 250px;
-      }
-
       &__name {
         font-size: 22px;
       }
@@ -466,7 +474,7 @@
   }
 
   // Tablet
-  @media (max-width: 900px) {
+  @include mixins.below-desktop {
     .details {
       padding: 65px 24px 75px;
 
@@ -483,8 +491,8 @@
         gap: 16px;
       }
 
-      &__image {
-        height: 230px;
+      &__photo {
+        height: clamp(150px, 26vw, 280px);
       }
 
       &__heading {
@@ -498,7 +506,7 @@
   }
 
   // Mobile
-  @media (max-width: 600px) {
+  @include mixins.below-tablet {
     .details {
       padding: 50px 20px 60px;
 
@@ -511,21 +519,15 @@
         gap: 38px;
       }
 
-      &__gallery {
-        grid-template-columns:
-          minmax(0, 2.06fr)
-          minmax(0, 1fr);
-        gap: 10px;
-
-        &--reverse {
-          grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 2.06fr);
-        }
+      &__gallery,
+      &__gallery--reverse {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
       }
 
-      &__image {
-        height: clamp(130px, 38vw, 190px);
+      &__photo {
+        aspect-ratio: 1;
+        height: auto;
       }
 
       &__content {
@@ -551,23 +553,14 @@
   }
 
   // Tablet
-  @media (max-width: 900px) {
+  @include mixins.below-desktop {
     .contacts {
       padding: 90px 32px 110px;
-
-      &__content {
-        grid-template-columns: 1fr 1fr;
-        column-gap: 60px;
-      }
-
-      &__form {
-        max-width: 388px;
-      }
     }
   }
 
   // Mobile
-  @media (max-width: 600px) {
+  @include mixins.below-tablet {
     .contacts {
       padding: 65px 20px 80px;
 
@@ -577,24 +570,12 @@
       }
 
       &__content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 40px;
-      }
-
-      &__form {
-        width: 100%;
-        max-width: 420px;
       }
 
       &__info {
         gap: 24px;
-      }
-    }
-
-    .footer {
-      &__image {
-        height: 320px;
-        object-position: center;
       }
     }
   }
@@ -602,22 +583,21 @@
 
 .footer {
   overflow: hidden;
-
-  width: 100vw;
-  max-width: none;
-  margin-left: calc(50% - 50vw);
-  padding: 0;
-
   background-color: #1d1d1d;
 
   &__image {
     display: block;
 
     width: 100%;
-    max-width: none;
     height: auto;
 
     object-fit: cover;
     object-position: center;
+
+    @include mixins.hover(transform, scale(1.06));
+
+    @include mixins.below-tablet {
+      height: 320px;
+    }
   }
 }
