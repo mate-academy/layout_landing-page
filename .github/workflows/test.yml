@@ -19,11 +19,11 @@ jobs:
         uses: actions/setup-node@v1
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm install
-      - run: npm start & sleep 5 && npm test
-      - name: Upload tests report(cypress mochaawesome merged HTML report)
+      - run: npm ci
+      - run: npm test
+      - name: Upload Cypress test reports
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: report
-          path: reports
+          path: raw_reports/*.xml

@@ -2,19 +2,17 @@ const { defineConfig } = require('cypress');
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'http://localhost:3000',
+    baseUrl: 'http://localhost:8080',
     supportFile: false,
     specPattern: 'cypress/integration/**/*.spec.{js,ts,jsx,tsx}',
   },
+  allowCypressEnv: false,
   video: true,
   viewportHeight: 1920,
   viewportWidth: 1080,
   screenshotOnRunFailure: true,
-  reporter: 'mochawesome',
+  reporter: 'junit',
   reporterOptions: {
-    reportDir: 'raw_reports',
-    overwrite: false,
-    html: false,
-    json: true,
+    mochaFile: 'raw_reports/results-[hash].xml',
   },
 });

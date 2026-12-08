@@ -1,22 +1,35 @@
+@use '../utils/mixins';
+
 .icon {
   display: block;
+
   width: 24px;
   height: 24px;
 
-  @include on-tablet {
-    height: 32px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  @include mixins.hover(transform, scale(1.2));
+
+  @include mixins.on-tablet {
     width: 32px;
+    height: 32px;
   }
 
   &--phone {
-    background-image: url(./icons/icon-phone-call.svg);
+    background-image: url('../icons/icon-phone-call.svg');
   }
 
   &--menu {
-    background-image: url(./icons/icon-burger-menu.svg);
+    background-image: url('../icons/icon-burger-menu.svg');
+
+    &:hover {
+      background-image: url('../icons/icon-burger-menu-hover.svg');
+    }
   }
 
   &--close {
-    background-image: url(./icons/icon-close.svg);
+    background-image: url('../icons/icon-close.svg');
   }
 }

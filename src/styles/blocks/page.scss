@@ -1,9 +1,16 @@
+@use '../variables';
+
 .page {
   font-family: Poppins, sans-serif;
   font-size: 16px;
-  line-height: 140%;
-  color: #fff;
-  scroll-behavior: smooth;
+  line-height: 1.4;
+  color: variables.$main-text-color;
+
+  background-color: variables.$main-text-color-menu;
+
+  &:has(.page__menu:target) {
+    overflow: hidden;
+  }
 
   &__body {
     margin: 0;
@@ -11,15 +18,23 @@
 
   &__menu {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    opacity: 0;
-    pointer-events: none;
+    z-index: 1;
+    inset: 0;
+    transform: translateX(-100%);
+
+    visibility: hidden;
 
     &:target {
-      opacity: 1;
-      pointer-events: all;
+      transform: translateX(0);
+      visibility: visible;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform variables.$transition-duration;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
   }
 }

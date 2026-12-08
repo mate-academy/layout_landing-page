@@ -1,32 +1,49 @@
+@use '../utils/mixins';
+@use '../variables';
+
 .header {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 480px;
-  box-sizing: border-box;
-  background-image: url('./images/header-bg-mobile.png');
-  background-size: cover;
+
+  min-height: 480px;
+  min-height: min(480px, 100svh);
+
+  background-color: variables.$main-text-color-menu;
+  background-image: url('../images/header-bike.png');
   background-repeat: no-repeat;
-  background-position: right -45px center;
+  background-position: center;
+  background-size: cover;
+
+  @include mixins.on-tablet {
+    min-height: 100vh;
+    min-height: 100svh;
+    background-image: url('../images/header-bg-mobile.png');
+  }
 
   &__bottom {
-    padding-bottom: 40px;
+    padding-block: 24px 60px;
 
-    @include content-padding-inline;
+    @include mixins.on-tablet {
+      padding-bottom: 88px;
+    }
   }
 
   &__title {
-    font-family: Poppins, sans-serif;
-    font-weight: 700;
-    font-size: 36px;
-    line-height: 100%;
-    letter-spacing: -1.5px;
-    text-align: center;
-    transform: translateY(-21px);
+    margin: 0;
 
-    @media (min-width: 1024px) {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: -1.5px;
+
+    @include mixins.on-tablet {
+      font-size: 40px;
+    }
+
+    @include mixins.on-desktop {
       font-size: 64px;
-      line-height: 2.5;
     }
   }
 }

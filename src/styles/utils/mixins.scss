@@ -1,5 +1,13 @@
+@use '../variables';
+
 @mixin on-tablet {
-  @media (min-width: 576px) {
+  @media (min-width: variables.$tablet-min-width) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: variables.$desktop-min-width) {
     @content;
   }
 }
@@ -9,5 +17,15 @@
 
   @include on-tablet {
     padding-inline: 72px;
+  }
+}
+
+@mixin hover($property, $value) {
+  &:hover {
+    #{$property}: $value;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: #{$property} variables.$transition-duration;
   }
 }
