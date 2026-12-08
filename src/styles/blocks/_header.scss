@@ -1,0 +1,80 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background:
+    linear-gradient(transparent 60%, rgb(0 0 0 / 60%)),
+    url('../images/hero.webp') center / cover no-repeat;
+
+  @include container;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 24px;
+  }
+
+  &__logo {
+    width: 160px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &__phone {
+    display: none;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    opacity: 0;
+
+    @include on-tablet {
+      display: block;
+    }
+
+    transition:
+      opacity $duration,
+      color $duration;
+
+    &:hover {
+      color: $color-accent;
+    }
+
+    &:focus {
+      opacity: 1;
+    }
+  }
+
+  &__call {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+
+    &:hover .header__phone {
+      opacity: 1;
+    }
+  }
+
+  &__title {
+    margin-top: auto;
+    padding-bottom: 40px;
+
+    font-size: 32px;
+    line-height: 1.1;
+    color: $color-background;
+
+    @include on-tablet {
+      padding-bottom: 64px;
+      font-size: 48px;
+    }
+  }
+}

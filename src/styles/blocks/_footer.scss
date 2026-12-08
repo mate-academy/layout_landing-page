@@ -1,0 +1,47 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.footer {
+  position: sticky;
+  z-index: -1;
+  bottom: 0;
+
+  display: grid;
+  gap: 24px;
+
+  padding-block: 40px;
+
+  background-color: $color-surface;
+
+  @include container;
+
+  @include on-tablet {
+    grid-template-columns: repeat(3, auto);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    width: 160px;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-weight: 600;
+  }
+
+  &__link {
+    @include hover(color, $color-accent);
+  }
+
+  &__phone {
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    @include hover(color, $color-accent);
+  }
+}

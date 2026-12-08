@@ -1,0 +1,68 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.contacts {
+  display: grid;
+  gap: 40px;
+
+  @include on-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__address {
+    font-style: normal;
+  }
+
+  &__label {
+    font-size: 12px;
+    color: $color-muted;
+  }
+
+  &__item {
+    margin-bottom: 24px;
+  }
+
+  &__link {
+    @include hover(color, $color-accent);
+  }
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+
+  &__field {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    font: inherit;
+    color: inherit;
+
+    background-color: $color-surface;
+    outline: none;
+
+    transition: border-color $duration;
+
+    &:hover,
+    &:focus {
+      border-color: $color-muted;
+    }
+
+    &:user-invalid {
+      border-color: $color-accent;
+    }
+
+    &--textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    margin-top: 8px;
+    background-color: $color-text;
+  }
+}

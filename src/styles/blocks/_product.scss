@@ -1,0 +1,44 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.products {
+  display: grid;
+  gap: 40px;
+
+  @include on-tablet {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+.product {
+  &__link {
+    overflow: hidden;
+    display: block;
+    margin-bottom: 16px;
+    background-color: $color-surface;
+  }
+
+  &__image {
+    aspect-ratio: 1;
+    width: 100%;
+    object-fit: cover;
+
+    @include hover(transform, scale($image-scale));
+  }
+
+  &__name {
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+
+  &__description {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  &__price {
+    font-weight: 700;
+  }
+}
