@@ -1,3 +1,545 @@
+$color-text: #1a2129;
+$color-text-gray: #5e5e5e;
+$color-label: #8f8f8f;
+$color-bg-card: #f9f9f9;
+$color-bg-cream: #fcfaee;
+$color-orange: #f78a21;
+$color-white: #fff;
+$transition: 0.3s;
+$tablet: 744px;
+$desktop: 1260px;
+$content-width: 1050px;
+
+@mixin container($vertical: 40px, $vertical-large: 64px) {
+  padding: $vertical 16px;
+
+  @media (min-width: $tablet) {
+    padding: $vertical-large 32px;
+  }
+
+  @media (min-width: $desktop) {
+    padding-right: max(40px, calc((100% - #{$content-width}) / 2));
+    padding-left: max(40px, calc((100% - #{$content-width}) / 2));
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: $color-text;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page:has(.page__menu:target) {
+  overflow: hidden; /* not to scroll the page */
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+
+  @media (min-width: $tablet) {
+    margin-bottom: 32px;
+    font-size: 40px;
+  }
+
+  @media (min-width: $desktop) {
+    font-size: 48px;
+  }
+}
+
+.button {
+  cursor: pointer;
+
+  display: block;
+
+  width: 100%;
+  max-width: 334px;
+  padding: 16px;
+  border: none;
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: $color-white;
+  text-align: center;
+
+  background-color: $color-orange;
+
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &--dark {
+    background-color: $color-text;
+  }
+
+  &--wide {
+    max-width: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  @include container(20px, 24px);
+
+  &__logo {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+
+    transition: color $transition;
+
+    &:hover {
+      color: $color-orange;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    transition: opacity $transition;
+
+    &:hover {
+      opacity: 0.6;
+    }
+
+    &--phone {
+      background-image: url('../images/icons/phone.svg');
+    }
+
+    &--menu {
+      background-image: url('../images/icons/burger-1.svg');
+    }
+  }
+}
+
+.menu {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  overflow: auto; /* to scroll the menu if needed */
+  display: none;
+
+  max-height: 100vh;
+
+  background-color: $color-bg-card;
+
+  &:target {
+    display: block;
+  }
+
+  &__top {
+    position: sticky; /* to keep cross always visible */
+    z-index: 1;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: $color-bg-card;
+
+    @include container(20px, 24px);
+  }
+
+  &__logo {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+
+    transition: color $transition;
+
+    &:hover {
+      color: $color-orange;
+    }
+  }
+
+  &__close {
+    width: 24px;
+    height: 24px;
+
+    background-image: url('../images/icons/close.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    transition: opacity $transition;
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  &__contacts {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+
+    @include container(16px, 24px);
+  }
+
+  &__contact {
+    font-size: 14px;
+    color: $color-text-gray;
+    transition: color $transition;
+
+    &:hover {
+      color: $color-orange;
+    }
+  }
+}
+
+.nav {
+  @include container(8px, 16px);
+
+  &__list {
+    display: grid;
+    gap: 16px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 500;
+    transition: color $transition;
+
+    &:hover {
+      color: $color-orange;
+    }
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+
+  min-height: 500px;
+
+  color: $color-white;
+
+  background-image: linear-gradient(
+      to top,
+      rgb(0 0 0 / 45%),
+      rgb(0 0 0 / 0%) 60%
+    ),
+    url('../images/speaker.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  &__title {
+    max-width: 7em;
+    margin: 0;
+
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1;
+
+    @media (min-width: $tablet) {
+      font-size: 48px;
+    }
+
+    @media (min-width: $desktop) {
+      font-size: 64px;
+    }
+  }
+
+  @media (min-width: $tablet) {
+    min-height: 900px;
+  }
+
+  @media (min-width: $desktop) {
+    min-height: 640px;
+  }
+
+  @include container(24px, 40px);
+}
+
+.recommended {
+  @include container(40px, 64px);
+
+  &__list {
+    display: grid;
+    gap: 32px;
+
+    @media (min-width: $desktop) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+}
+
+.product {
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform $transition;
+  }
+
+  &__photo {
+    overflow: hidden;
+    display: block;
+
+    aspect-ratio: 1 / 1;
+    margin-bottom: 16px;
+
+    background-color: $color-bg-card;
+
+    &:hover .product__image {
+      transform: scale(1.1);
+    }
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin: 0 0 12px;
+    color: $color-text-gray;
+  }
+
+  &__price {
+    margin: 0;
+    font-weight: 700;
+  }
+}
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .title {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: $tablet) {
+    gap: 32px;
+  }
+
+  @include container(40px, 64px);
+}
+
+.category {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform $transition;
+  }
+
+  &__photo {
+    overflow: hidden;
+    display: block;
+    aspect-ratio: 3 / 2;
+    background-color: $color-bg-card;
+
+    &:hover .category__image {
+      transform: scale(1.1);
+    }
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+
+    @media (min-width: $tablet) {
+      font-size: 20px;
+    }
+  }
+
+  @media (min-width: $tablet) {
+    gap: 24px;
+  }
+}
+
+.about {
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition;
+  }
+
+  &__photo {
+    overflow: hidden;
+    display: block;
+    aspect-ratio: 16 / 9;
+
+    &:hover .about__image {
+      transform: scale(1.1);
+    }
+
+    @media (min-width: $tablet) {
+      aspect-ratio: 2 / 1;
+    }
+
+    @media (min-width: $desktop) {
+      aspect-ratio: 2.7 / 1;
+    }
+  }
+
+  &__content {
+    display: grid;
+    gap: 16px;
+    background-color: $color-bg-cream;
+
+    @include container(32px, 64px);
+
+    @media (min-width: $desktop) {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+  }
+
+  &__title,
+  &__text {
+    margin: 0;
+  }
+}
+
+.contacts {
+  &__title {
+    @media (min-width: $desktop) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__info {
+    display: grid;
+    gap: 24px;
+    margin-top: 32px;
+
+    @media (min-width: $desktop) {
+      margin-top: 0;
+      padding-left: 80px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+
+  @include container(40px, 64px);
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+
+  &__label {
+    display: block;
+  }
+
+  &__label-text {
+    position: absolute;
+
+    overflow: hidden;
+
+    width: 1px;
+    height: 1px;
+
+    white-space: nowrap;
+
+    clip-path: inset(50%);
+  }
+
+  &__field {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 16px;
+    color: $color-text;
+
+    background-color: $color-bg-card;
+
+    &::placeholder {
+      color: $color-label;
+    }
+
+    &--message {
+      resize: vertical;
+      min-height: 150px;
+    }
+  }
+}
+
+.info {
+  &__label {
+    margin: 0 0 4px;
+    font-size: 14px;
+    color: $color-label;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: 18px;
+    transition: color $transition;
+
+    &:hover {
+      color: $color-orange;
+    }
+  }
 }
