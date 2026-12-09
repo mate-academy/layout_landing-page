@@ -19,11 +19,11 @@
   }
 
   &__phone-number {
-    pointer-events: none;
+    $gap: 12px;
 
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-end: calc(100% + 12px);
+    inset-inline-end: calc(100% + $gap);
     transform: translateY(-50%);
 
     padding: 4px 8px;
@@ -38,6 +38,17 @@
     opacity: 0;
     background-color: variables.$main-text-color-menu;
 
+    // Keep the hover target continuous between the number and the icon.
+    &::after {
+      content: '';
+
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 100%;
+
+      width: $gap;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       transition: opacity variables.$transition-duration;
     }
@@ -47,7 +58,7 @@
     position: relative;
 
     &:hover .top-bar__phone-number,
-    &:focus-within .top-bar__phone-number {
+    &:focus .top-bar__phone-number {
       visibility: visible;
       opacity: 1;
     }

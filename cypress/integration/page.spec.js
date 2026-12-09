@@ -6,13 +6,25 @@ describe('Page', () => {
     cy.visit('/');
 
     cy.contains('h1', 'Take the Streets').should('be.visible');
-    cy.get('.icon--phone').should('have.attr', 'href', 'tel:+12345555555');
+    cy.get('.top-bar__phone').should('have.attr', 'href', 'tel:+12345555555');
     cy.get('.top-bar__phone-number').should('not.be.visible');
-    cy.get('.icon--phone').focus();
+    cy.get('.top-bar__phone').focus();
 
     cy.contains('.top-bar__phone-number', '+1 234 555 5555').should(
       'be.visible',
     );
+
+    const phoneClick = cy.spy().as('phoneClick');
+
+    cy.get('.top-bar__phone').then(([$link]) => {
+      $link.addEventListener('click', (clickEvent) => {
+        clickEvent.preventDefault();
+        phoneClick();
+      });
+    });
+
+    cy.get('.top-bar__phone-number').click();
+    cy.get('@phoneClick').should('have.been.calledOnce');
     cy.get('#menu').should('have.css', 'visibility', 'hidden');
 
     cy.get('html').should(($page) => {
