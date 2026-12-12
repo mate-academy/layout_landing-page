@@ -40,7 +40,7 @@ function openMenu() {
 
 // Close menu
 function closeMenu() {
-  if (!menu || !menuButton) {
+  if (!menu || !menuButton || menu.hidden) {
     return;
   }
 
@@ -65,9 +65,7 @@ if (menuButton) {
 }
 
 // Close button
-if (closeButton) {
-  closeButton.addEventListener('click', closeMenu);
-}
+closeButton?.addEventListener('click', closeMenu);
 
 // Close menu after selecting a navigation link
 menuLinks.forEach((link) => {
@@ -75,14 +73,10 @@ menuLinks.forEach((link) => {
 });
 
 // Close menu after clicking the logo
-if (menuLogo) {
-  menuLogo.addEventListener('click', closeMenu);
-}
+menuLogo?.addEventListener('click', closeMenu);
 
 // Close menu after clicking Book a test ride
-if (testRideLink) {
-  testRideLink.addEventListener('click', closeMenu);
-}
+testRideLink?.addEventListener('click', closeMenu);
 
 // Close menu with Escape
 document.addEventListener('keydown', (event) => {
@@ -90,12 +84,3 @@ document.addEventListener('keydown', (event) => {
     closeMenu();
   }
 });
-
-// Contact form
-const contactForm = document.querySelector('.contacts__form');
-
-if (contactForm) {
-  contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-  });
-}
