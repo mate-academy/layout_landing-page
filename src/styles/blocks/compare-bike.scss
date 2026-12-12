@@ -1,40 +1,48 @@
 .compare-bike {
-  box-sizing: border-box;
-  padding: 0 20px 92px;
-  font-weight: 700;
-
-  @include onTablet {
-    padding-inline: 176px;
-  }
-
-  @include onDesktop {
-    padding-block: 164px 144px;
-    padding-inline: 120px;
-  }
-
   &__container {
     display: grid;
-    grid-row-gap: 40px;
+
     grid-template-columns: 1fr;
+    justify-content: center;
     align-items: center;
 
+    padding: 0 20px 92px;
+
     @include onTablet {
-      grid-row-gap: 48px;
+      padding-inline: 176px;
     }
 
     @include onDesktop {
-      grid-column-gap: 24px;
-      grid-template-columns: repeat(3, 1fr);
+      padding-bottom: 144px;
+      padding-inline: 120px;
     }
   }
-  &__content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+
+  &__list {
+    @include onDesktop {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-column-gap: 24px;
+      padding-left: 0;
+    }
+  }
+  &__item {
+    cursor: pointer;
+    transition: transform 500ms;
+    &:hover,
+    &:focus {
+      transform: translateY(-15px);
+    }
   }
 
   &__img {
-    margin-bottom: 32px;
+    transition: transform 500ms;
+    &:hover,
+    &:focus {
+      transform: scale(1.05);
+    }
+
+    @include imgSize;
 
     @include onTablet {
       width: 392px;

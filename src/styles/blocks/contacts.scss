@@ -1,26 +1,20 @@
 .contacts {
-  box-sizing: border-box;
   padding-bottom: 120px;
 
-  @include contentPaddingInline;
-
-  @include onTablet {
-    padding: 0 123px 102px 72px;
-  }
-
-  @include onDesktop {
-    padding: 0 294px 164px 120px;
-  }
-
   &__container {
-    @include onTablet {
-      display: grid;
-      grid-column-gap: 24px;
-      grid-template-columns: 1fr 1fr;
-    }
+    margin: 0 auto;
+    @include contentPaddingInline;
+  }
 
+  &__content-wrapper {
+    display: grid;
+    row-gap: 48px;
+    @include onTablet {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+    }
     @include onDesktop {
-      grid-column-gap: 198px;
+      column-gap: 198px;
     }
   }
 
@@ -47,10 +41,11 @@
 
   &__name {
     box-sizing: border-box;
-    width: 280px;
+    width: 100%;
     height: 48px;
     padding: 14px 16px;
-    border: 1px solid transparent;
+    border: 1px solid #f8f8fa;
+    outline: none;
     border-radius: 40px;
 
     background-color: #f8f8fa;
@@ -67,7 +62,7 @@
 
   &__email {
     box-sizing: border-box;
-    width: 280px;
+    width: 100%;
     height: 48px;
     padding: 14px 16px;
     border: 1px solid transparent;
@@ -89,8 +84,7 @@
     resize: none;
 
     box-sizing: border-box;
-    width: 277px;
-    height: 148px;
+    width: 100%;
     margin-bottom: 16px;
     padding: 14px 16px;
     border: 1px solid transparent;
@@ -132,16 +126,16 @@
   }
 
   &__btn {
-    width: 280px;
+    width: 100%;
     height: 56px;
-    border: 3px solid $main-text-color;
+    border: 3px solid #fff;
     border-radius: 40px;
 
     font-weight: 700;
     line-height: 27px;
     color: #1d1d1d;
 
-    background-color: $main-text-color;
+    background-color: #fff;
 
     transition:
       color,
@@ -157,51 +151,44 @@
   }
 
   &__btn:hover {
-    color: $main-text-color;
+    color: #fff;
     background-color: transparent;
   }
 
+  &__address {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
   &__bottom {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    align-items: start;
-
-    width: 280px;
-    height: 244px;
   }
 
-  &__list {
-    margin: 0;
-    padding: 0;
-  }
-
-  &__list-title {
+  &__label {
     margin-bottom: 8px;
-
     font-size: 14px;
+    font-style: normal;
     font-weight: 400;
     line-height: 140%;
     color: #9fadc2;
-  }
-  &__item {
-    margin-bottom: 16px;
-    text-decoration: none;
-    list-style: none;
   }
   &__link {
     color: $main-text-color;
     text-decoration: none;
-  }
-  &__address-title {
-    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 16px;
+    font-style: normal;
+    color: #fff;
+    transition: opacity 500ms;
 
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 140%;
-    color: #9fadc2;
+    &:hover,
+    &:focus {
+      opacity: 0.7;
+    }
   }
-  &__address-link {
+
+  &__value {
     font-size: 16px;
     line-height: 140%;
     color: $main-text-color;
