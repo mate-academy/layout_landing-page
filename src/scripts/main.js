@@ -3,18 +3,6 @@
 
 import '../styles/main.scss';
 
-// Phone number toggle
-const phoneButton = document.querySelector('.header__phone-button');
-const headerActions = document.querySelector('.header__actions');
-
-if (phoneButton && headerActions) {
-  phoneButton.addEventListener('click', () => {
-    const isOpen = headerActions.classList.toggle('is-open');
-
-    phoneButton.setAttribute('aria-expanded', String(isOpen));
-  });
-}
-
 // Menu elements
 const menu = document.querySelector('.menu-overlay');
 const menuButton = document.querySelector('.header__menu-button');
