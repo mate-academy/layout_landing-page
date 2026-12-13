@@ -1,0 +1,52 @@
+@use '../utils' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.page {
+  scroll-behavior: smooth;
+  font-family: $font;
+  color: $text;
+
+  &:has(.page__menu:target) {
+    overflow: hidden;
+  }
+
+  &__body {
+    position: relative;
+    z-index: 0;
+    margin: 0;
+  }
+
+  &__main {
+    padding-bottom: 96px;
+    background-color: $white;
+  }
+
+  &__menu {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    transform: translateX(-100%);
+
+    visibility: hidden;
+
+    transition:
+      transform $duration,
+      visibility $duration;
+
+    &:target {
+      transform: none;
+      visibility: visible;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    scroll-behavior: auto;
+  }
+}

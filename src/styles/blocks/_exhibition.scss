@@ -1,0 +1,59 @@
+@use '../utils' as *;
+
+.exhibitions {
+  display: grid;
+  gap: 40px;
+  margin-top: 40px;
+
+  @include on-desktop {
+    gap: 48px;
+  }
+}
+
+.exhibition {
+  &__pictures {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+
+    @include on-tablet {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    &--trio {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+
+      @include on-tablet {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+
+        .picture:last-child {
+          display: none;
+        }
+      }
+
+      @include on-desktop {
+        grid-template-columns: repeat(3, 1fr);
+
+        .picture:last-child {
+          display: block;
+        }
+      }
+    }
+  }
+
+  &__title {
+    margin: 24px 0 4px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: $red;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}

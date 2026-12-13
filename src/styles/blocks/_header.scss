@@ -1,0 +1,84 @@
+@use '../utils' as *;
+
+.header {
+  min-height: max(100vh, 480px);
+
+  color: $white;
+
+  background-color: #1a100b;
+  background-image: url('../images/hero.jpg');
+  background-position: center;
+  background-size: cover;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 24px;
+
+    @include on-tablet {
+      padding-block: 48px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 24px;
+
+    @include on-tablet {
+      gap: 64px;
+    }
+  }
+
+  &__call {
+    position: relative;
+  }
+
+  &__phones {
+    display: none;
+
+    @include on-tablet {
+      position: absolute;
+      top: 50%;
+      right: 100%;
+      transform: translateY(-50%);
+
+      display: grid;
+      gap: 12px;
+
+      padding-right: 20px;
+
+      text-align: right;
+      text-shadow: 0 4px 12px #000;
+      white-space: nowrap;
+
+      visibility: hidden;
+      opacity: 0;
+
+      transition:
+        opacity $duration,
+        visibility $duration;
+    }
+  }
+
+  &__call:hover &__phones,
+  &__call:focus-within &__phones {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &__title {
+    margin: 0;
+    padding: 96px 20px 48px;
+
+    font-size: 40px;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: -0.04em;
+
+    @include on-tablet {
+      padding-top: 40px;
+      font-size: 80px;
+    }
+  }
+}

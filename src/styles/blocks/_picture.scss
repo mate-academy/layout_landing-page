@@ -1,0 +1,49 @@
+@use '../utils' as *;
+
+.picture {
+  overflow: hidden;
+  display: block;
+  aspect-ratio: 1;
+
+  &--wide {
+    @include on-tablet {
+      grid-column: span 2;
+      aspect-ratio: auto;
+    }
+  }
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform $duration;
+
+    &--banner {
+      object-position: 28% center;
+    }
+
+    &--figurines {
+      object-position: right center;
+    }
+  }
+
+  &:hover &__image {
+    transform: scale(1.1);
+  }
+}
+
+/* keeps a wide picture as tall as the square next to it */
+@include on-tablet {
+  .picture--wide {
+    position: relative;
+
+    .picture__image {
+      position: absolute;
+      inset: 0;
+    }
+  }
+}
