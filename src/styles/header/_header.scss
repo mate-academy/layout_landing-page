@@ -1,0 +1,137 @@
+.header {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 128px;
+  padding: 36px clamp(24px, 9.52vw, 120px);
+}
+
+.header__logo {
+  display: flex;
+  flex-shrink: 0;
+
+  width: 187px;
+  height: 56px;
+
+  transition: opacity 0.3s;
+}
+
+.header__logo:hover {
+  opacity: 0.75;
+}
+
+.header__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header__phone-number {
+  display: none;
+  flex-shrink: 0;
+
+  font-size: 12px;
+  color: #fff;
+  text-decoration: none;
+
+  transition: opacity 0.3s;
+}
+
+.header__phone-link {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+.header__phone-number:hover,
+.header__phone-number:focus-visible {
+  opacity: 0.7;
+}
+
+.header__menu-button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+
+  cursor: pointer;
+  background: transparent;
+
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+.header__phone-link:hover,
+.header__menu-button:hover {
+  transform: scale(1.12);
+  opacity: 0.7;
+}
+
+.header__phone-link img,
+.header__menu-button img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+@media (min-width: 1200px) {
+  .header__actions:has(
+      .header__phone-link:hover,
+      .header__phone-link:focus-visible,
+      .header__phone-number:hover,
+      .header__phone-number:focus-visible
+    )
+    .header__phone-number {
+    display: block;
+  }
+}
+
+@media (max-width: 743px) {
+  .header {
+    padding-right: 36px;
+    padding-left: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: 86px;
+    padding: 24px 20px;
+  }
+
+  .header__logo {
+    width: min(187px, 42vw);
+    height: auto;
+  }
+
+  .header__actions {
+    gap: 20px;
+  }
+}
