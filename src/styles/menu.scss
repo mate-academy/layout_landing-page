@@ -3,7 +3,7 @@
   background: #c2c2c2;
   display: flex;
   flex-direction: column;
-  padding-inline: 20px;
+  @include contentPaddingInline;
 }
 
 .menu {
@@ -12,6 +12,8 @@
   right: 0;
   left: 0;
   opacity: 0;
+  transition: all 0.3s;
+  transform: translateX(-100%);
   pointer-events: none;
 
   &__top {
@@ -27,23 +29,24 @@
     font-size: 16px;
     font-weight: 600;
     line-height: 27px;
-    color: #1d1d1d;
+    color: $main-text-color;
     margin-bottom: 16px;
   }
 
   &__link {
     display: block;
-    color: #1d1d1d;
+    color: $main-text-color;
     font-size: 12px;
     font-weight: 600;
     line-height: 16px;
-    border-bottom: 1px solid #1d1d1d;
+    border-bottom: 1px solid $main-text-color;
     padding-bottom: 8px;
     width: fit-content;
   }
 
   &:target {
     opacity: 1;
+    transform: translateX(0);
     pointer-events: all;
   }
 }
