@@ -14,9 +14,16 @@
 html,
 body {
   overflow-x: hidden;
-
   width: 100%;
   max-width: 100vw;
+}
+
+.container {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+
+  @include content-padding-in-line;
 }
 
 img {
@@ -39,9 +46,7 @@ img {
 
   &__logo-img {
     display: block;
-
     height: 32px;
-
     text-decoration: none;
     outline: none;
 
@@ -81,28 +86,26 @@ img {
       background-image: url('../images/Phone-number.png');
 
       .phone-number {
+        pointer-events: none;
+
         position: absolute;
         top: 50%;
         right: 35px;
+        transform: translateY(-50%);
 
         display: none;
+
+        border-radius: 6px;
 
         font-family: $main-font;
         font-size: 12px;
         font-weight: 700;
         line-height: 16px;
-
-        pointer-events: none;
         color: $black;
-
-        transform: translateY(-50%);
-
         letter-spacing: 2px;
         white-space: nowrap;
 
         transition: 0.25s ease;
-
-        border-radius: 6px;
       }
 
       @include on-desktop {
@@ -119,17 +122,17 @@ img {
 }
 
 .page {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+
+  overflow-x: hidden;
   display: grid;
   grid-template-columns: 1fr;
   row-gap: 40px;
 
-  overflow-x: hidden;
-
   width: 100%;
   max-width: 100vw;
   margin-bottom: 300px;
-
-  scroll-behavior: smooth;
 
   font-family: $main-font;
   color: $primary-dark;
@@ -145,20 +148,20 @@ img {
   }
 
   &__menu {
+    pointer-events: none;
+
     position: fixed;
     z-index: 1000;
     inset: 0;
 
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
 
-    overflow-y: auto;
+    padding: 0;
 
-    padding: 16px;
-
-    pointer-events: none;
-    background-color: $white;
     opacity: 0;
+    background-color: $white;
 
     transition: opacity 0.3s ease;
 
@@ -171,21 +174,20 @@ img {
       opacity: 1;
     }
 
-    .top-bar {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
   }
 }
 
 .menu {
   &__nav {
-    flex-grow: 1;
-    margin-top: 64px;
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
     align-items: flex-start;
+
+    margin-top: 64px;
+    padding-inline: 16px;
+
+    @include on-desktop { padding-inline: 72px; }
   }
 
   &__list {
@@ -218,11 +220,11 @@ img {
     display: flex;
     flex-direction: column;
     gap: 24px;
+
+     padding: 0 16px 40px;
     padding-bottom: 40px;
 
-    @include on-desktop {
-      padding-left: 48px;
-    }
+    @include on-desktop { padding: 0 72px 40px 120px; }
   }
 
   &__phone,
@@ -250,15 +252,13 @@ img {
 }
 
 .header {
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
-  overflow-x: hidden;
-
   width: 100%;
   max-width: 100vw;
-
   height: auto;
   min-height: 100vh;
 
@@ -294,7 +294,6 @@ img {
 
 .main {
   overflow-x: hidden;
-
   width: 100%;
   max-width: 100vw;
 }
