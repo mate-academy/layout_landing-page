@@ -1,4 +1,5 @@
 $color-bg: #1d1d1d;
+$color-menu: #c2c2c2;
 $color-text: #fff;
 $duration: 0.3s;
 
@@ -23,6 +24,10 @@ $duration: 0.3s;
   &__body {
     margin: 0;
   }
+}
+
+.page:has(.page__menu:target) {
+  overflow: hidden;
 }
 
 .header {
@@ -134,6 +139,147 @@ $duration: 0.3s;
     @include on-desktop {
       font-size: 80px;
     }
+  }
+}
+
+.menu {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  transform: translateX(-100%);
+
+  overflow: auto;
+
+  color: $color-bg;
+
+  visibility: hidden;
+  background-color: $color-menu;
+
+  transition:
+    transform $duration,
+    visibility $duration;
+
+  &:target {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  &__top {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 20px;
+
+    background-color: $color-menu;
+
+    @include on-tablet {
+      padding: 36px 72px;
+    }
+
+    @include on-desktop {
+      padding: 36px 120px;
+    }
+  }
+
+  &__logo-img {
+    display: block;
+    width: 130px;
+    height: 38px;
+
+    @include on-tablet {
+      width: 187px;
+      height: 56px;
+    }
+  }
+
+  &__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: transform $duration;
+
+    @include on-tablet {
+      width: 32px;
+      height: 32px;
+    }
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+
+    padding: 24px 20px;
+
+    @include on-tablet {
+      padding: 24px 72px;
+    }
+
+    @include on-desktop {
+      padding: 24px 120px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+
+    margin: 0 0 15px;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__link,
+  &__phone,
+  &__call {
+    display: block;
+    font-weight: 700;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__link,
+  &__call {
+    padding-bottom: 8px;
+    border-bottom: 1px solid transparent;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition: border-color $duration;
+  }
+
+  &__link {
+    font-size: 22px;
+    line-height: 22px;
+
+    &:hover {
+      border-color: $color-bg;
+    }
+  }
+
+  &__phone {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  &__call {
+    border-color: $color-bg;
+    font-size: 12px;
+    line-height: 16px;
   }
 }
 
