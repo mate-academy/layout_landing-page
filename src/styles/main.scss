@@ -1,3 +1,147 @@
-body {
-  margin: 0;
+$color-bg: #1d1d1d;
+$color-text: #fff;
+$duration: 0.3s;
+
+@mixin on-tablet {
+  @media (min-width: 744px) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: 1260px) {
+    @content;
+  }
+}
+
+.page {
+  font-family: Poppins, sans-serif;
+  color: $color-text;
+  background-color: $color-bg;
+  scroll-behavior: smooth;
+
+  &__body {
+    margin: 0;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 24px 20px 88px;
+
+  background-image: url('../images/header.jpg');
+  background-position: 75% center;
+  background-size: cover;
+
+  @include on-tablet {
+    padding: 36px 72px 130px;
+    background-position: center;
+  }
+
+  @include on-desktop {
+    padding: 36px 120px 200px;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo-img {
+    display: block;
+    width: 130px;
+    height: 38px;
+
+    @include on-tablet {
+      width: 187px;
+      height: 56px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 24px;
+
+    @include on-tablet {
+      gap: 32px;
+    }
+  }
+
+  &__phone {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__phone-number {
+    display: none;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 2px;
+
+    opacity: 0;
+
+    transition: opacity $duration;
+
+    @include on-tablet {
+      display: block;
+    }
+  }
+
+  &__phone:hover &__phone-number {
+    opacity: 1;
+  }
+
+  &__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: transform $duration;
+
+    @include on-tablet {
+      width: 32px;
+      height: 32px;
+    }
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+
+  &__title {
+    margin: 0;
+
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    letter-spacing: -1.5px;
+
+    @include on-tablet {
+      font-size: 64px;
+    }
+
+    @include on-desktop {
+      font-size: 80px;
+    }
+  }
+}
+
+.section {
+  padding: 60px 20px;
+
+  &__title {
+    margin: 0;
+    font-size: 28px;
+  }
 }
