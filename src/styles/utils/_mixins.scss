@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+@mixin on-tablet {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin hover($property, $value) {
+  transition: #{$property} $transition-duration;
+
+  &:hover {
+    #{$property}: $value;
+  }
+}
+
+@mixin container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: $content-width;
+  margin-inline: auto;
+  padding-inline: 20px;
+
+  @include on-tablet {
+    padding-inline: 72px;
+  }
+
+  @include on-desktop {
+    padding-inline: 120px;
+  }
+}
+
+@mixin small-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 34px;
+}
+
+@mixin text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+}

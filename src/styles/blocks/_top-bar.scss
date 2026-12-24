@@ -1,0 +1,50 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.top-bar {
+  @include container;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 24px;
+
+  @include on-tablet {
+    padding-block: 36px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+
+    @include on-tablet {
+      gap: 40px;
+    }
+  }
+
+  &__phone {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__phone-number {
+    display: none;
+
+    @include on-tablet {
+      display: block;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity $transition-duration;
+    }
+  }
+
+  &__phone:hover &__phone-number,
+  &__phone:focus-visible &__phone-number {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,53 @@
+@use '../utils/variables' as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+.page {
+  min-width: 320px;
+  margin: 0;
+
+  font-family: Poppins, sans-serif;
+  color: $color-white;
+
+  background-color: $color-background;
+
+  &:has(.page__menu:target) {
+    overflow: hidden;
+  }
+
+  &__main {
+    background-color: $color-background;
+  }
+
+  &__menu {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    transform: translateX(-100%);
+
+    visibility: hidden;
+
+    transition:
+      transform $transition-duration,
+      visibility $transition-duration;
+
+    &:target {
+      transform: translateX(0);
+      visibility: visible;
+    }
+  }
+
+  &__footer {
+    position: sticky;
+    z-index: -1;
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

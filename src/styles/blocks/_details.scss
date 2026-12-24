@@ -1,0 +1,79 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.details {
+  display: grid;
+  gap: 48px;
+
+  &__photos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 16px;
+
+    @include on-tablet {
+      grid-template-columns: repeat(3, 1fr);
+      gap: $grid-gap;
+    }
+  }
+
+  &__photo {
+    overflow: hidden;
+    display: block;
+    height: 130px;
+
+    @include on-tablet {
+      height: 190px;
+
+      &--wide {
+        grid-column: span 2;
+      }
+    }
+
+    @include on-desktop {
+      height: 320px;
+    }
+  }
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform $transition-duration;
+
+    &--handlebar {
+      object-position: 60%;
+    }
+
+    &--front-light {
+      object-position: 27%;
+    }
+
+    &--brake {
+      object-position: 85%;
+    }
+  }
+
+  &__photo:hover &__image {
+    transform: scale($image-scale);
+  }
+
+  &__title {
+    @include small-title;
+  }
+
+  &__text {
+    @include text;
+
+    max-width: 672px;
+  }
+
+  &__button {
+    justify-self: center;
+    max-width: 324px;
+  }
+}
