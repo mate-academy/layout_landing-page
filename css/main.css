@@ -1,0 +1,616 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  z-index: 0;
+  overflow-x: hidden;
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #171717;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+h2,
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  text-transform: uppercase;
+}
+
+.page:has(.page__menu:target) {
+  overflow: hidden;
+}
+
+.container {
+  width: 82%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.image-link {
+  overflow: hidden;
+  display: block;
+}
+.image-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 28px 7%;
+  color: white;
+}
+
+.logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 0.75;
+  transition: opacity 0.3s ease;
+}
+.logo:hover {
+  opacity: 0.7;
+}
+
+.header-contact {
+  display: flex;
+  gap: 30px;
+  margin-right: 25px;
+  margin-left: auto;
+  font-size: 9px;
+  text-align: right;
+}
+.header-contact a {
+  transition: color 0.3s ease;
+}
+
+.menu-button {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.menu-button span {
+  width: 23px;
+  height: 1px;
+  background: white;
+}
+
+.navigation {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  transform: translateX(100%);
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: min(470px, 100%);
+  height: 100vh;
+  height: 100dvh;
+  padding: 0 9% 40px;
+  color: white;
+  visibility: hidden;
+  background: #c92532;
+  transition: transform 0.3s ease, visibility 0.3s ease;
+}
+
+.page__menu:target {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.menu__top {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 0;
+  background-color: #c92532;
+}
+
+.close {
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 1;
+  transition: opacity 0.3s ease;
+}
+.close:hover {
+  opacity: 0.65;
+}
+
+.nav__link {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+}
+.nav__link:hover {
+  opacity: 0.65;
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 10px 8%;
+  padding: 105px 0;
+}
+.hours h2 {
+  margin: 0;
+  font-size: 65px;
+  line-height: 0.9;
+}
+
+.subtitle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  color: #c92532;
+  text-transform: uppercase;
+}
+
+.hours-info {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.hours-info h3 {
+  margin: 0 0 12px;
+  font-size: 23px;
+}
+.hours-info .cloisters-title {
+  margin-top: 25px;
+}
+.hours-info p {
+  margin: 5px 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  text-transform: uppercase;
+}
+.hours-info strong {
+  margin-right: 15px;
+}
+.hours-info .closed {
+  margin: 15px 0;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  color: #777;
+}
+
+.section-title {
+  margin-bottom: 45px;
+  text-align: center;
+}
+.section-title h2 {
+  margin: 0;
+  font-size: 58px;
+  line-height: 0.9;
+}
+.section-title p {
+  font-size: 11px;
+  color: #777;
+  text-transform: uppercase;
+}
+
+.exhibitions {
+  padding: 20px 0 100px;
+}
+
+.exhibition {
+  margin-bottom: 40px;
+}
+
+.featured-images {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.featured-images .image-link {
+  height: 260px;
+}
+
+.image-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.image-row .image-link {
+  height: 300px;
+}
+.image-row.wide {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+}
+
+.exhibition-description {
+  margin-top: 12px;
+}
+.exhibition-description h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+  color: #c92532;
+}
+.exhibition-description p {
+  margin: 5px 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #777;
+  text-transform: uppercase;
+}
+
+.button {
+  cursor: pointer;
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  margin: 35px auto 0;
+  padding: 13px 20px;
+  border: none;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  background: #c92532;
+  transition: background 0.3s ease;
+}
+.button:hover {
+  background: #9e1d27;
+}
+
+.online {
+  padding: 20px 0 110px;
+}
+
+.online-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+.online-grid article {
+  min-width: 0;
+  text-align: center;
+}
+.online-grid .image-link {
+  aspect-ratio: 1 / 0.92;
+  width: 100%;
+}
+.online-grid h3 {
+  margin: 15px 0 5px;
+  font-size: 19px;
+  color: #c92532;
+}
+.online-grid p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.contact {
+  padding: 10px 0 120px;
+}
+.contact > h2 {
+  margin: 0 0 50px;
+  font-size: 65px;
+  text-align: center;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8%;
+  min-width: 0;
+}
+
+.addresses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+}
+.addresses h3 {
+  font-size: 17px;
+}
+.addresses span {
+  font-size: 10px;
+  color: #777;
+  text-transform: uppercase;
+}
+.addresses p {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+.addresses a {
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.contact-form textarea {
+  resize: vertical;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  font-family: Inter, Arial, sans-serif;
+  font-size: 11px;
+  background: #f5f5f5;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 1px solid #c92532;
+}
+.contact-form .button {
+  width: 100%;
+  margin: 5px 0;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 850px;
+  min-height: 650px;
+}
+.hero h1 {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(55px, 7vw, 100px);
+  line-height: 0.85;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hero-image-link {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-image-link img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  background: white;
+}
+
+.footer {
+  position: sticky;
+  z-index: -1;
+  bottom: 0;
+  height: 330px;
+}
+.footer .image-link {
+  width: 100%;
+  height: 100%;
+}
+
+.header-contact a:hover {
+  color: #e5b6ba;
+}
+
+.addresses a:hover {
+  color: #c92532;
+}
+
+.image-link:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .container {
+    width: 86%;
+  }
+  .header {
+    padding: 25px 6%;
+  }
+  .hero {
+    min-height: 570px;
+  }
+  .hours {
+    padding: 80px 0;
+  }
+  .featured-images .image-link {
+    height: 230px;
+  }
+  .image-row .image-link {
+    height: 230px;
+  }
+  .contact-grid {
+    gap: 5%;
+  }
+  .addresses {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  body {
+    font-size: 13px;
+  }
+  .header {
+    padding: 22px 6%;
+  }
+  .header-contact {
+    display: none;
+  }
+  .hero {
+    height: 82vh;
+    min-height: 520px;
+  }
+  .hero h1 {
+    top: 48%;
+    font-size: clamp(36px, 9vw, 55px);
+  }
+  .container {
+    width: 84%;
+  }
+  .navigation {
+    width: 100%;
+    padding-right: 8%;
+    padding-left: 8%;
+  }
+  .hours {
+    grid-template-columns: 1fr;
+    padding: 70px 0;
+  }
+  .hours h2 {
+    margin-bottom: 25px;
+    font-size: 50px;
+  }
+  .hours-info {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .section-title {
+    margin-bottom: 30px;
+  }
+  .section-title h2 {
+    font-size: 45px;
+  }
+  .exhibitions {
+    padding-bottom: 70px;
+  }
+  .featured-images {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .featured-images .image-link {
+    height: 155px;
+  }
+  .image-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .image-row .image-link {
+    height: 130px;
+  }
+  .image-row.wide {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  }
+  .image-row.wide .image-link {
+    height: 165px;
+  }
+  .exhibition-description h3 {
+    font-size: 15px;
+  }
+  .online {
+    padding: 10px 0 75px;
+  }
+  .online-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .online-grid article {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .contact {
+    padding-bottom: 75px;
+  }
+  .contact > h2 {
+    margin-bottom: 35px;
+    font-size: 48px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .addresses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer {
+    height: 220px;
+  }
+}
+@media (max-width: 360px) {
+  .addresses {
+    grid-template-columns: 1fr;
+  }
+  .image-row .image-link {
+    height: 105px;
+  }
+  .featured-images .image-link {
+    height: 130px;
+  }
+  .section-title h2 {
+    font-size: 38px;
+  }
+  .contact > h2 {
+    font-size: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s;
+    animation-duration: 0s;
+  }
+}
+
+/*# sourceMappingURL=main.css.map */
