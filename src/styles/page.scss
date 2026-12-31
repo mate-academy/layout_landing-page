@@ -1,0 +1,34 @@
+@use './utils/mixins' as *;
+@use './variables' as *;
+
+.page {
+  font-family: $page-font-family;
+  line-height: $page-line-height;
+  color: $page-text-color;
+  background-color: $page-background-color;
+
+  scroll-behavior: smooth;
+
+  &__body {
+    margin: 0;
+    min-width: $mobile-min-width;
+  }
+
+  &__menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    opacity: 0;
+    transition: $transition-value;
+    transform: translateX(-100%);
+    pointer-events: none;
+
+    &:target {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+  }
+}
