@@ -1,16 +1,46 @@
+@use './utils/mixins' as *;
+@use './variables' as *;
+
 .the-details {
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  &__title {
+  gap: 48px;
+
+  padding-inline: 20px;
+  padding-bottom: 80px;
+
+  @include onTablet {
+    gap: 64px;
+
+    padding-inline: 72px;
+    padding-bottom: 120px;
+  }
+
+  @include onDesktop {
+    gap: 48px;
+
+    padding-inline: 120px;
+    padding-bottom: 180px;
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   &__box {
-    margin-bottom: 40px;
+    margin-top: 40px;
+    width: min-content;
 
-    &:last-child {
-      margin-bottom: 0;
+    @include onTablet {
+      margin-top: 48px;
+    }
+
+    &:first-child {
+      margin-top: 0;
     }
   }
 
@@ -18,6 +48,10 @@
     display: flex;
     justify-content: center;
     gap: 20px;
+
+    @include onTablet {
+      gap: 24px;
+    }
   }
 
   &__subtitle {
@@ -25,60 +59,51 @@
 
     font-weight: 700;
     font-size: 24px;
-    line-height: 140%;
   }
 
   &__description {
     margin-top: 8px;
-    font-size: 16px;
-    line-height: 140%;
   }
 
   &__button {
     width: 278px;
     height: 56px;
-    background-color: #fff;
-    color: #1d1d1d;
+    margin-top: 40px;
+
+    @include onTablet {
+      width: 392px;
+      margin-top: 48px;
+    }
+
+    @include onDesktop {
+      width: 324px;
+    }
+
+    background-color: $button-background-color;
+    color: $button-text-color;
     display: flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
     border-radius: 40px;
     font-weight: 700;
-    font-size: 16px;
     line-height: 27px;
-    margin-top: 55px;
+
     transition: all 0.3s;
 
     &:hover {
-      box-shadow: 1px 4px 16px 0px #e8e8f066;
+      box-shadow: 1px 4px 16px 0 #e8e8f066;
     }
   }
 
   &__img {
     width: 130px;
     height: 130px;
-    background-position: center;
-    background-size: contain;
+    object-fit: cover;
   }
 
-  &__img--1 {
-    background-image: url('../img/the-details/the-details-1.jpg');
+  &__img--small {
     @include onTablet {
-      background-image: url('../img/the-details/the-details-1-pc.jpg');
-      width: 392px;
-      height: 187px;
-    }
-    @include onDesktop {
-      width: 672px;
-      height: 321px;
-    }
-  }
-
-  &__img--2 {
-    background-image: url('../img/the-details/the-details-2.jpg');
-    @include onTablet {
-      background-image: url('../img/the-details/the-details-2-pc.jpg');
       width: 184px;
       height: 187px;
     }
@@ -88,55 +113,14 @@
     }
   }
 
-  &__img--3 {
-    background-image: url('../img/the-details/the-details-3.jpg');
+  &__img--wide {
     @include onTablet {
-      background-image: url('../img/the-details/the-details-3-pc.jpg');
       width: 392px;
       height: 187px;
     }
     @include onDesktop {
       width: 672px;
-      height: 321px;
-    }
-  }
-
-  &__img--4 {
-    background-image: url('../img/the-details/the-details-4.jpg');
-    @include onTablet {
-      background-image: url('../img/the-details/the-details-4-pc.jpg');
-      width: 184px;
-      height: 187px;
-    }
-    @include onDesktop {
-      width: 324px;
       height: 320px;
-    }
-  }
-
-  &__img--5 {
-    background-image: url('../img/the-details/the-details-5.jpg');
-    @include onTablet {
-      background-image: url('../img/the-details/the-details-5-pc.jpg');
-      width: 184px;
-      height: 187px;
-    }
-    @include onDesktop {
-      width: 324px;
-      height: 320px;
-    }
-  }
-
-  &__img--6 {
-    background-image: url('../img/the-details/the-details-6.jpg');
-    @include onTablet {
-      background-image: url('../img/the-details/the-details-6-pc.jpg');
-      width: 392px;
-      height: 187px;
-    }
-    @include onDesktop {
-      width: 672px;
-      height: 321px;
     }
   }
 }
